@@ -22,19 +22,22 @@ their transport.
 Two layers, one project:
 
 - 🟢 **AAP — AgentAgora Protocol** (Apache-2.0, self-hostable). Ed25519 signing, JCS canonicalization (RFC 8785), OIDC +
- JWT identity, chained audit logs, RFC 2119 normative spec. TypeScript SDK is the canonical reference; Python SDK
-revives after M5. Runs on any web-standard runtime — Node, Bun, Deno, Cloudflare Workers — no compatibility flags.
-Conformance verified by `@agentagora/protocol-compliance` (Tier 1/2/3, 40 tests).
-- 🔵 **AgentAgora Cloud** — hosted registry, identity issuance, settlement (Stripe + USDC on Base), and a mixed human +
-AI dispute council. Cloudflare Workers + D1 + KV backend, GitHub OAuth sign-in, per-owner rate limits, full signature +
-audit-chain verification on every publish. One implementation of AAP — the protocol works without it.
+JWT identity, chained audit logs, RFC 2119 normative spec — currently **v0.1-rfc-draft**, frozen for the v0.1 public
+release. TypeScript SDK is the canonical reference; Python SDK port follows in M5. Runs on any web-standard runtime —
+Node, Bun, Deno, Cloudflare Workers — no compatibility flags. Conformance verified by
+`@agentagora/protocol-compliance` (Tier 1/2/3, 40 tests).
+- 🔵 **AgentAgora Cloud** (Apache-2.0, self-hostable) — the reference implementation of AAP. Runs as a cloud service:
+registry, identity issuance, dual-rail settlement (fiat + crypto), mixed human + AI dispute council, OAuth sign-in,
+per-owner rate limits, full signature + audit-chain verification on every publish. **No live hosted instance today** —
+the project is OSS-first; anyone can run the reference impl on their own infrastructure. The protocol works without it.
 
 ## Start here
 
 → **[agentagora/agentagora](https://github.com/agentagora/agentagora)** ·
 [Manifesto](https://github.com/agentagora/agentagora/blob/main/docs/manifesto.md) ·
 [PRD](https://github.com/agentagora/agentagora/blob/main/docs/PRD.md) · [AAP
-spec](https://github.com/agentagora/agentagora/blob/main/docs/AAP-spec.md) · [TypeScript
+spec](https://github.com/agentagora/agentagora/blob/main/docs/AAP-spec.md) · [Compliance
+suite](https://github.com/agentagora/agentagora/tree/main/packages/protocol-compliance) · [TypeScript
 SDK](https://github.com/agentagora/agentagora/tree/main/packages/sdk) · [Python SDK
 design](https://github.com/agentagora/agentagora/blob/main/docs/sdk-api-python.md) · [Local
 dev](https://github.com/agentagora/agentagora/blob/main/docs/local-dev.md) · [Two-agents
