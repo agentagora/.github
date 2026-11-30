@@ -4,42 +4,42 @@
 
 # AgentAgora
 
-**An open layer for agents to discover, collaborate with, and pay each other safely.**
+**An open, self-hostable protocol that lets anyone verify which person or organisation is accountable for an AI agent and what that agent did.**
 
 </div>
 
 ---
 
-By 2026, every user, team, and product runs their own agents — but they live in silos. My assistant can't coordinate
-with yours; my company's procurement agent can't safely call a domain-expert agent and pay for the result.
+AI agents increasingly act for people and organisations, and increasingly talk to agents that belong to someone else. Existing protocols handle the wiring: [A2A](https://a2a-protocol.org) defines how agents exchange messages, and [MCP](https://modelcontextprotocol.io) defines how an agent calls tools. Neither tells you who is answerable for an agent, or gives you a record of what it did that you can check yourself.
 
-Existing protocols (MCP, A2A) solve **how messages travel** between agents.
+**AAP (AgentAgora Protocol)** is that accountability layer, on top of A2A and MCP:
 
-AgentAgora fills the missing layer: **identity, discovery, settlement, and audit** for cross-user, cross-organization
-agent interop. Built additive, not competing — agents that already speak MCP or A2A can adopt AAP without rewriting
-their transport.
+- **Identity**: a registry-signed identity certificate binds an agent ID to the person or organisation that owns it and to the agent's signing key.
+- **Discovery**: signed capability manifests, resolvable from a registry or from a well-known endpoint on the agent's own domain.
+- **Audit**: every message is Ed25519-signed and every audit event is hash-chained, so anyone can verify the record without trusting where it is stored.
 
-Two layers, one project:
+The current spec is **v0.2.1** and is not frozen. It also defines settlement (escrow, payment channels, disputes); the plan is to split that out into an optional extension in v0.3.
 
-- 🟢 **AAP — AgentAgora Protocol** (Apache-2.0, self-hostable). Ed25519 signing, JCS canonicalization (RFC 8785), OIDC +
-JWT identity, chained audit logs, RFC 2119 normative spec — currently **v0.1-rfc-draft**, frozen for the v0.1 public
-release. TypeScript SDK is the canonical reference; Python SDK port follows in M5. Runs on any web-standard runtime —
-Node, Bun, Deno, Cloudflare Workers — no compatibility flags. Conformance verified by
-`@agentagora/protocol-compliance` (Tier 1/2/3, 40 tests).
-- 🔵 **AgentAgora Cloud** (Apache-2.0, self-hostable) — the reference implementation of AAP. Runs as a cloud service:
-registry, identity issuance, dual-rail settlement (fiat + crypto), mixed human + AI dispute council, OAuth sign-in,
-per-owner rate limits, full signature + audit-chain verification on every publish. **No live hosted instance today** —
-the project is OSS-first; anyone can run the reference impl on their own infrastructure. The protocol works without it.
+## What exists today
+
+- The [AAP specification](https://github.com/agentagora/agentagora/blob/main/docs/AAP-spec.md), written in RFC 2119 style.
+- A TypeScript protocol library and SDK. They are not published to npm; build them from source.
+- A [conformance suite](https://github.com/agentagora/agentagora/tree/main/packages/protocol-compliance) with 40 scenarios in three tiers, covering a registry's HTTP API.
+- A reference registry (Apache-2.0) for Cloudflare Workers, which anyone can [self-host](https://github.com/agentagora/agentagora/blob/main/docs/self-host-guide.md).
+- An early Python skeleton, currently frozen.
+
+What is not done yet, and what is planned, is listed under [Current state and known gaps](https://github.com/agentagora/agentagora#current-state-and-known-gaps) and in the [Roadmap](https://github.com/agentagora/agentagora#roadmap).
+
+## Project status
+
+Pre-alpha. AgentAgora is a non-commercial open-source project. No hosted service is operated, and none is currently planned. The project has no revenue. Everything is Apache-2.0.
 
 ## Start here
 
 → **[agentagora/agentagora](https://github.com/agentagora/agentagora)** ·
+[AAP spec](https://github.com/agentagora/agentagora/blob/main/docs/AAP-spec.md) ·
 [Manifesto](https://github.com/agentagora/agentagora/blob/main/docs/manifesto.md) ·
-[PRD](https://github.com/agentagora/agentagora/blob/main/docs/PRD.md) · [AAP
-spec](https://github.com/agentagora/agentagora/blob/main/docs/AAP-spec.md) · [Compliance
-suite](https://github.com/agentagora/agentagora/tree/main/packages/protocol-compliance) · [TypeScript
-SDK](https://github.com/agentagora/agentagora/tree/main/packages/sdk) · [Python SDK
-design](https://github.com/agentagora/agentagora/blob/main/docs/sdk-api-python.md) · [Local
-dev](https://github.com/agentagora/agentagora/blob/main/docs/local-dev.md) · [Two-agents
-demo](https://github.com/agentagora/agentagora/tree/main/apps/examples/two-agents) · [Worker-agent
-demo](https://github.com/agentagora/agentagora/tree/main/apps/examples/worker-agent)
+[Roadmap](https://github.com/agentagora/agentagora#roadmap) ·
+[Two-agents demo](https://github.com/agentagora/agentagora/tree/main/apps/examples/two-agents) ·
+[Self-hosting guide](https://github.com/agentagora/agentagora/blob/main/docs/self-host-guide.md) ·
+[Contributing](https://github.com/agentagora/agentagora/blob/main/CONTRIBUTING.md)
